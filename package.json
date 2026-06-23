@@ -1,0 +1,62 @@
+{
+	"name": "@volara/sdk",
+	"version": "0.1.0",
+	"description": "Official TypeScript/JavaScript SDK for the Volara API — messaging, conversations, CRM, broadcasts, knowledge, metrics, and agency white-label. Works in Node 18+, browsers, and Cloudflare Workers.",
+	"license": "MIT",
+	"author": "Volara",
+	"homepage": "https://volara.chat",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/volara-asia/volara",
+		"directory": "sdks/js"
+	},
+	"keywords": [
+		"volara",
+		"whatsapp",
+		"omnichannel",
+		"crm",
+		"messaging",
+		"sdk",
+		"api",
+		"chatbot"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		},
+		"./webhooks": {
+			"types": "./dist/webhooks.d.ts",
+			"import": "./dist/webhooks.js",
+			"require": "./dist/webhooks.cjs"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"build": "tsup",
+		"dev": "tsup --watch",
+		"typecheck": "tsc --noEmit",
+		"clean": "rm -rf dist"
+	},
+	"devDependencies": {
+		"tsup": "^8.3.0",
+		"typescript": "^5.4.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
